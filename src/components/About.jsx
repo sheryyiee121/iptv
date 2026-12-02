@@ -24,7 +24,7 @@ export default function About() {
             We are based around serving UK customers. For help, use the{' '}
             <a href="/contact" className="text-sky-400 hover:underline">contact form</a>
             , WhatsApp or phone on{' '}
-            <a href="tel:+19433009678" className="text-sky-400 hover:underline">+19433009678</a>
+            <a href="tel:+18257503824" className="text-sky-400 hover:underline">+1 (825) 750-3824</a>
             , or email{' '}
             <a href="mailto:muhammad.sherazz932@gmail.com" className="text-sky-400 hover:underline">muhammad.sherazz932@gmail.com</a>
             .
