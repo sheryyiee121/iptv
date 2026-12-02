@@ -57,7 +57,7 @@ const sections = [
     {
         heading: '9. Contact us',
         paragraphs: [
-            'For orders, support or refund requests, contact us by email at muhammad.sherazz932@gmail.com or by phone or WhatsApp on +1 (825) 750-3824.',
+            'For orders, support or refund requests, contact us by email at muhammad.sherazz932@gmail.com or by phone or WhatsApp on +1 (908) 378-8827.',
         ],
     },
 ]

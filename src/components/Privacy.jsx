@@ -26,7 +26,7 @@ export default function Privacy() {
             <p className="mb-4">We may collect:</p>
             <ul className="list-disc pl-5 space-y-2">
               <li>Name, email address and message if you submit the contact form (this opens WhatsApp with those details).</li>
-              <li>Phone number if you call or message us on WhatsApp (+1 (825) 750-3824).</li>
+              <li>Phone number if you call or message us on WhatsApp (+1 (908) 378-8827).</li>
               <li>Technical data such as browser type, pages viewed and approximate location from Google Analytics (GA4), if you allow analytics cookies in your browser.</li>
               <li>Ad-related data if Google AdSense is shown on the site.</li>
             </ul>
@@ -68,7 +68,7 @@ export default function Privacy() {
               <a href="mailto:muhammad.sherazz932@gmail.com" className="text-sky-400 hover:underline">muhammad.sherazz932@gmail.com</a>
               <br />
               Phone / WhatsApp:{' '}
-              <a href="tel:+18257503824" className="text-sky-400 hover:underline">+1 (825) 750-3824</a>
+              <a href="tel:+19083788827" className="text-sky-400 hover:underline">+1 (908) 378-8827</a>
             </p>
           </section>
         </div>
