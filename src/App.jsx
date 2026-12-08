@@ -11,6 +11,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import { initSpaPageViews } from './lib/analytics'
+import { getBlogPost } from './data/blogPosts'
 
 // Only off-homepage routes stay lazy. Homepage sections must ship with the first JS
 // bundle: iOS Safari/Chrome (WebKit) can stall a React.lazy() chunk waterfall for
@@ -26,10 +27,10 @@ function SectionFallback() {
   return <div className="min-h-[200px]" aria-hidden="true" />
 }
 
-function PageLayout({ children }) {
+function PageLayout({ children, seoTitle, seoDescription, seoPath }) {
   return (
     <div className="w-full min-h-screen bg-[#0a0a0a] text-white antialiased">
-      <SeoHead />
+      <SeoHead title={seoTitle} description={seoDescription} path={seoPath} />
       <Navbar />
       <Suspense fallback={<SectionFallback />}>
         {children}
@@ -50,6 +51,32 @@ function App() {
       <PageLayout>
         <div className="pt-24 min-h-[70vh]">
           <Blog />
+        </div>
+      </PageLayout>
+    )
+  }
+
+  const blogMatch = path.match(/^\/blog\/([^/?]+)$/)
+  if (blogMatch) {
+    const selectedSlug = decodeURIComponent(blogMatch[1])
+    const selectedPost = getBlogPost(selectedSlug)
+    if (selectedPost) {
+      return (
+        <PageLayout
+          seoTitle={selectedPost.metaTitle || selectedPost.title}
+          seoDescription={selectedPost.metaDescription || selectedPost.desc}
+          seoPath={path}
+        >
+          <div className="pt-24 min-h-[70vh]">
+            <Blog selectedSlug={selectedSlug} />
+          </div>
+        </PageLayout>
+      )
+    }
+    return (
+      <PageLayout>
+        <div className="pt-24 min-h-[70vh]">
+          <Blog selectedSlug={selectedSlug} />
         </div>
       </PageLayout>
     )

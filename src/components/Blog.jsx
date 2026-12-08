@@ -8,13 +8,37 @@ function getSlugFromHash() {
   return null
 }
 
+function getSlugFromPath() {
+  const match = window.location.pathname.match(/^\/blog\/([^/?#]+)\/?$/)
+  return match ? decodeURIComponent(match[1]) : null
+}
+
+function renderInlineLinks(text) {
+  const parts = []
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g
+  let lastIndex = 0
+  let match
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index))
+    parts.push(
+      <a key={`${match[2]}-${match.index}`} href={match[2]} className="text-sky-300 hover:text-sky-200 underline underline-offset-4">
+        {match[1]}
+      </a>
+    )
+    lastIndex = pattern.lastIndex
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex))
+  return parts
+}
+
 function BlogCard({ post }) {
   return (
     <article className="group bg-white/[0.02] rounded-2xl overflow-hidden border border-white/5 hover:border-sky-500/15 transition-all duration-500 hover:-translate-y-2">
       <div className="relative overflow-hidden aspect-[16/10]">
         <img
           src={post.img}
-          alt={post.title}
+          alt={post.imageAlt || post.title}
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
           loading="lazy"
           decoding="async"
@@ -48,7 +72,7 @@ function BlogCard({ post }) {
           ))}
         </div>
         <a
-          href={`#blog-${post.slug}`}
+          href={`/blog/${post.slug}`}
           className="inline-flex items-center gap-2 text-sky-400 text-sm font-bold group-hover:gap-3 transition-all"
         >
           READ MORE <ArrowRight size={14} />
@@ -58,7 +82,8 @@ function BlogCard({ post }) {
   )
 }
 
-function FullBlogArticle({ post, highlighted }) {
+function FullBlogArticle({ post, highlighted, standalone = false }) {
+  const TitleTag = standalone ? 'h1' : 'h3'
   return (
     <article
       id={`blog-${post.slug}`}
@@ -69,7 +94,16 @@ function FullBlogArticle({ post, highlighted }) {
       itemType="https://schema.org/BlogPosting"
     >
       <div className="relative aspect-[21/9] sm:aspect-[3/1] overflow-hidden">
-        <img src={post.img} alt={post.title} className="w-full h-full object-cover" itemProp="image" loading="lazy" decoding="async" width={800} height={380} />
+        <img
+          src={post.img}
+          alt={post.imageAlt || post.title}
+          className="w-full h-full object-cover"
+          itemProp="image"
+          loading="lazy"
+          decoding="async"
+          width={800}
+          height={380}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/50 to-transparent" />
         <span className="absolute top-5 left-5 bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">{post.tag}</span>
       </div>
@@ -84,9 +118,9 @@ function FullBlogArticle({ post, highlighted }) {
           </time>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-black text-white mb-4 leading-tight" itemProp="headline">
+        <TitleTag className="text-2xl sm:text-3xl font-black text-white mb-4 leading-tight" itemProp="headline">
           {post.title}
-        </h3>
+        </TitleTag>
 
         <p className="text-gray-400 text-base sm:text-lg mb-6 leading-relaxed" itemProp="description">{post.desc}</p>
 
@@ -97,11 +131,81 @@ function FullBlogArticle({ post, highlighted }) {
           ))}
         </div>
 
-        <div className="space-y-5" itemProp="articleBody">
-          {post.content.map((paragraph, i) => (
-            <p key={i} className="text-gray-300 text-base leading-relaxed">{paragraph}</p>
-          ))}
-        </div>
+        {post.toc?.length > 0 && (
+          <nav aria-label="Table of contents" className="mb-8 p-5 rounded-xl border border-white/5 bg-black/20">
+            <h2 className="text-lg font-bold text-white mb-3">Table of contents</h2>
+            <ol className="grid sm:grid-cols-2 gap-2">
+              {post.toc.map((item, i) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`} className="text-sm text-sky-300 hover:text-sky-200 transition-colors">
+                    {i + 1}. {item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        {post.sections ? (
+          <div className="space-y-8" itemProp="articleBody">
+            {post.sections.map((section) => (
+              <section key={section.id} id={section.id} className="scroll-mt-28">
+                <h2 className="text-xl sm:text-2xl font-black text-white mb-4">{section.heading}</h2>
+                {section.subsections?.map((subsection) => (
+                  <div key={subsection.heading} className="mt-6">
+                    <h3 className="text-lg font-bold text-sky-100 mb-3">{subsection.heading}</h3>
+                    {subsection.paragraphs.map((paragraph, i) => (
+                      <p key={i} className="text-gray-300 text-base leading-relaxed mb-4">{renderInlineLinks(paragraph)}</p>
+                    ))}
+                  </div>
+                ))}
+                {section.paragraphs?.map((paragraph, i) => (
+                  <p key={i} className="text-gray-300 text-base leading-relaxed mb-4">{renderInlineLinks(paragraph)}</p>
+                ))}
+                {section.list && (
+                  <ul className="list-disc pl-5 space-y-2 text-gray-300 leading-relaxed">
+                    {section.list.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-5" itemProp="articleBody">
+            {post.content.map((paragraph, i) => (
+              <p key={i} className="text-gray-300 text-base leading-relaxed">{paragraph}</p>
+            ))}
+          </div>
+        )}
+
+        {post.externalSources?.length > 0 && (
+          <section className="mt-10 pt-8 border-t border-white/5">
+            <h2 className="text-xl font-bold text-white mb-4">Official manufacturer and UK resources</h2>
+            <ul className="list-disc pl-5 space-y-2">
+              {post.externalSources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sky-300 hover:text-sky-200 underline underline-offset-4">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {post.faqs?.length > 0 && (
+          <section className="mt-10 pt-8 border-t border-white/5">
+            <h2 className="text-xl sm:text-2xl font-black text-white mb-5">Frequently asked questions</h2>
+            <div className="space-y-3">
+              {post.faqs.map((faq) => (
+                <details key={faq.question} className="rounded-xl border border-white/5 bg-black/20 px-5 py-4">
+                  <summary className="cursor-pointer font-bold text-white">{faq.question}</summary>
+                  <p className="mt-3 text-gray-300 leading-relaxed">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-8 p-5 sm:p-6 rounded-xl bg-gradient-to-r from-sky-500/10 to-cyan-500/5 border border-sky-500/20">
           <p className="text-white font-bold mb-1">Ready to start streaming?</p>
@@ -120,12 +224,12 @@ function FullBlogArticle({ post, highlighted }) {
   )
 }
 
-export default function Blog() {
-  const [activeSlug, setActiveSlug] = useState(getSlugFromHash)
+export default function Blog({ selectedSlug: selectedSlugProp = null }) {
+  const [activeSlug, setActiveSlug] = useState(selectedSlugProp || getSlugFromPath() || getSlugFromHash)
 
   useEffect(() => {
     const sync = () => {
-      const slug = getSlugFromHash()
+      const slug = selectedSlugProp || getSlugFromPath() || getSlugFromHash()
       setActiveSlug(slug)
       if (slug) {
         setTimeout(() => {
@@ -136,7 +240,26 @@ export default function Blog() {
     sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
-  }, [])
+  }, [selectedSlugProp])
+
+  const selectedPost = selectedSlugProp ? blogPosts.find((post) => post.slug === selectedSlugProp) : null
+
+  if (selectedPost) {
+    return (
+      <section id="blog" className="relative py-28 bg-[#0a0a0a] overflow-hidden">
+        <div className="relative w-full max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-500">
+            <a href="/" className="hover:text-sky-400">Home</a>
+            <span className="mx-2">/</span>
+            <a href="/blog" className="hover:text-sky-400">Blog</a>
+            <span className="mx-2">/</span>
+            <span className="text-gray-300">{selectedPost.title}</span>
+          </nav>
+          <FullBlogArticle post={selectedPost} highlighted standalone />
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section id="blog" className="relative py-28 bg-[#0a0a0a] overflow-hidden">

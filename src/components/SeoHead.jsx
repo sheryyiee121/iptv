@@ -36,8 +36,12 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
   useEffect(() => {
     const path = pathProp || window.location.pathname.replace(/\/$/, '') || '/'
     const page = PAGE_SEO[path]
-    const title = titleProp || page?.title || SEO_TITLE
-    const description = descProp || page?.description || SEO_DESCRIPTION
+    const articleSlugMatch = path.match(/^\/blog\/([^/?]+)$/)
+    const articlePost = articleSlugMatch
+      ? blogPosts.find((post) => post.slug === decodeURIComponent(articleSlugMatch[1]))
+      : null
+    const title = titleProp || articlePost?.metaTitle || page?.title || SEO_TITLE
+    const description = descProp || articlePost?.metaDescription || page?.description || SEO_DESCRIPTION
     const canonicalPath =
       path === '/refund' || path === '/refund-policy' || path === '/refunds-policy' ? '/terms' : path
     const canonical = canonicalPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${canonicalPath}`
@@ -48,7 +52,7 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
     upsertMeta('name', 'author', SITE_NAME)
 
-    upsertMeta('property', 'og:type', 'website')
+    upsertMeta('property', 'og:type', articlePost ? 'article' : 'website')
     upsertMeta('property', 'og:url', canonical)
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
@@ -75,11 +79,36 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
       datePublished: post.date,
       author: { '@type': 'Organization', name: SITE_NAME },
       publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
-      mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog` },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': post.metaTitle ? `${SITE_URL}/blog/${post.slug}` : `${SITE_URL}/blog`,
+      },
       keywords: post.keywords.join(', '),
       inLanguage: 'en-GB',
-      url: `${SITE_URL}/blog`,
+      url: post.metaTitle ? `${SITE_URL}/blog/${post.slug}` : `${SITE_URL}/blog`,
     }))
+
+    const articleBreadcrumb = articlePost
+      ? {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+            { '@type': 'ListItem', position: 3, name: articlePost.title, item: `${SITE_URL}/blog/${articlePost.slug}` },
+          ],
+        }
+      : null
+
+    const articleFaq = articlePost?.faqs?.length
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: articlePost.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }
+      : null
 
     const jsonLd = {
       '@context': 'https://schema.org',
@@ -117,6 +146,8 @@ export default function SeoHead({ title: titleProp, description: descProp, path:
           blogPost: blogSchemas,
         },
         ...blogSchemas,
+        ...(articleBreadcrumb ? [articleBreadcrumb] : []),
+        ...(articleFaq ? [articleFaq] : []),
         ...(path === '/faq'
           ? [
               {
