@@ -183,7 +183,7 @@ export const PAGE_SEO = {
   '/pricing': {
     title: 'Firestick IPTV Packages UK Pricing | Sky Glass 4K 8K | From £19',
     description:
-      'Firestick packages UK prices: Basic £19/month, Standard £49/6 months, Premium £69/year, Ultimate £89. Sky Glass, Fire TV Stick 4K & 8K IPTV.',
+      'Firestick packages UK prices: Basic £19/month, Standard £49/6 months, Premium £59/year, Ultimate £69. Sky Glass, Fire TV Stick 4K & 8K IPTV.',
   },
   '/blog': {
     title: 'IPTV UK Guides | Firestick Packages, Sky Glass & Subscription Prices',

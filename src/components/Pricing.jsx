@@ -29,7 +29,7 @@ const plans = [
   },
   {
     name: 'Premium',
-    price: '£69',
+    price: '£59',
     period: '1 Year Subscription',
     features: ['4K + 8K Ultra HD', '28,000+ Channels', '5 Devices', 'Firestick + Sky Glass', 'Mobile Downloads', 'Priority Support'],
     cta: 'Subscribe Now',
@@ -40,7 +40,7 @@ const plans = [
   },
   {
     name: 'Ultimate',
-    price: '£89',
+    price: '£69',
     period: '1 Year Subscription',
     features: ['8K Ultra HD Streaming', '28,000+ Channels', 'Unlimited Devices', 'Firestick + Sky Glass + All TVs', 'VOD Library', 'VIP Support'],
     cta: 'Go Ultimate',

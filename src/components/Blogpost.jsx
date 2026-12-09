@@ -89,7 +89,7 @@ export default function BlogPost() {
                 <div className="mt-10 p-5 sm:p-6 rounded-xl bg-gradient-to-r from-sky-500/10 to-cyan-500/5 border border-sky-500/20">
                     <p className="text-white font-bold mb-1">Ready to start streaming?</p>
                     <p className="text-gray-400 text-sm mb-4">
-                        IPTV packages from £49 Standard, £69 Premium, £89 Ultimate — Fire Stick, Sky Glass & Smart TV compatible.
+                        IPTV packages from £49 Standard, £59 Premium, £69 Ultimate — Fire Stick, Sky Glass & Smart TV compatible.
                     </p>
                     <Link
                         to="/#pricing"
