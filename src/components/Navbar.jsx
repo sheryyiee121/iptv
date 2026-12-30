@@ -17,7 +17,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled((window.scrollY || document.documentElement.scrollTop) > 20);
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      setScrolled((prev) => (prev ? scrollY > 10 : scrollY > 60));
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
@@ -27,7 +28,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'pt-4 px-4 sm:px-6' : 'pt-0 px-0'
+        className={`fixed top-0 left-0 right-0 z-50 transition-[padding] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? 'pt-4 px-4 sm:px-6' : 'pt-0 px-0'
           }`}
       >
         <AnimatePresence>
@@ -36,7 +37,8 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="w-full bg-black/40 backdrop-blur-md border-b border-white/5"
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full bg-black/40 backdrop-blur-md"
             >
               <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 py-2 flex justify-end gap-6 text-xs text-gray-400">
                 <a href="tel:+447307389955" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
@@ -52,8 +54,8 @@ export default function Navbar() {
 
         <div className="flex justify-center w-full max-w-[1440px] mx-auto">
           <div
-            className={`w-full flex items-center justify-between transition-all duration-500 overflow-hidden ${scrolled
-                ? 'bg-black/80 backdrop-blur-none md:backdrop-blur-xl border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.5)] rounded-full px-6 py-3 max-w-5xl'
+            className={`w-full max-w-[1440px] flex items-center justify-between transition-[max-width,padding,background-color,box-shadow,border-radius] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden border border-transparent outline-none ring-0 will-change-[max-width,padding] ${scrolled
+                ? 'bg-black/80 backdrop-blur-none md:backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.5)] rounded-full px-6 py-3 max-w-5xl'
                 : 'bg-transparent px-6 sm:px-8 lg:px-12 py-5'
               }`}
           >

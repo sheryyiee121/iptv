@@ -13,7 +13,7 @@ createRoot(document.getElementById('root')).render(
         lerp: 0.07,
         duration: 1.5,
         smoothWheel: true,
-        syncTouch: true,
+        syncTouch: false,
         touchMultiplier: 1.2,
         wheelMultiplier: 0.85,
         respectReducedMotion: false,

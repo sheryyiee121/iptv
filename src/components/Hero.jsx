@@ -13,7 +13,7 @@ const wallPosters = [
 
 export default function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-black">
+    <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden bg-black">
       {/* Odyssey / space base */}
       <div className="absolute inset-0">
         <img

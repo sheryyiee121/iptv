@@ -53,6 +53,7 @@ export default function Sliders() {
           display: flex;
           gap: 16px;
           width: max-content;
+          will-change: transform;
         }
 
         .slider-track.scroll-right {
