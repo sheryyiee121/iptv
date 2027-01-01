@@ -57,7 +57,7 @@ export default function Contact() {
             <div className="space-y-6">
               {[
                 { icon: Phone, label: 'WhatsApp / Phone', value: '+44 7307 389955', href: 'tel:+447307389955' },
-                { icon: Mail, label: 'Email', value: 'muhammad.sherazz932@gmail.com', href: 'mailto:muhammad.sherazz932@gmail.com' },
+                { icon: Mail, label: 'Email', value: 'quicktvpackages3@gmail.com', href: 'mailto:quicktvpackages3@gmail.com' },
                 { icon: MapPin, label: 'Location', value: 'United Kingdom', href: null },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-4 group">

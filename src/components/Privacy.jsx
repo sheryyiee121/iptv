@@ -65,7 +65,7 @@ export default function Privacy() {
             <h2 className="text-xl font-bold text-white mb-3">7. Contact</h2>
             <p>
               Email:{' '}
-              <a href="mailto:muhammad.sherazz932@gmail.com" className="text-sky-400 hover:underline">muhammad.sherazz932@gmail.com</a>
+              <a href="mailto:quicktvpackages3@gmail.com" className="text-sky-400 hover:underline">quicktvpackages3@gmail.com</a>
               <br />
               Phone / WhatsApp:{' '}
               <a href="tel:+447307389955" className="text-sky-400 hover:underline">+44 7307 389955</a>

@@ -88,8 +88,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:muhammad.sherazz932@gmail.com" className="flex items-center gap-2.5 text-gray-500 hover:text-sky-400 transition-colors text-sm font-medium">
-                  <Mail size={14} /> muhammad.sherazz932@gmail.com
+                <a href="mailto:quicktvpackages3@gmail.com" className="flex items-center gap-2.5 text-gray-500 hover:text-sky-400 transition-colors text-sm font-medium">
+                  <Mail size={14} /> quicktvpackages3@gmail.com
                 </a>
               </li>
             </ul>

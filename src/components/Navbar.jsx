@@ -44,8 +44,8 @@ export default function Navbar() {
                 <a href="tel:+447307389955" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
                   <Phone size={11} /> +44 7307 389955
                 </a>
-                <a href="mailto:muhammad.sherazz932@gmail.com" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
-                  <Mail size={11} /> muhammad.sherazz932@gmail.com
+                <a href="mailto:quicktvpackages3@gmail.com" className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
+                  <Mail size={11} /> quicktvpackages3@gmail.com
                 </a>
               </div>
             </Motion.div>

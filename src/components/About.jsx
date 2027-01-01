@@ -26,7 +26,7 @@ export default function About() {
             , WhatsApp or phone on{' '}
             <a href="tel:+447307389955" className="text-sky-400 hover:underline">+44 7307 389955</a>
             , or email{' '}
-            <a href="mailto:muhammad.sherazz932@gmail.com" className="text-sky-400 hover:underline">muhammad.sherazz932@gmail.com</a>
+            <a href="mailto:quicktvpackages3@gmail.com" className="text-sky-400 hover:underline">quicktvpackages3@gmail.com</a>
             .
           </p>
           <p>
